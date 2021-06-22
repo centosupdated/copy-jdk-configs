@@ -8,7 +8,7 @@ Name:    copy-jdk-configs
 # hash relevant to version tag
 %global  htag 88d3ed89f30d8b0eb4877d860fa8d951f224f156
 Version: 4.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: JDKs configuration files copier
 
 License:  BSD
@@ -23,7 +23,7 @@ Source2:  %{URL}/blob/%{htag}/f/%{fixFile}
 BuildArch: noarch
 
 Requires: lua
-Requires: lua-posix
+#Requires: lua-posix
 # rh1965305 - copy-jdk-configs script uses find and xargs but RPM does not depend on them
 Requires: findutils
 OrderWithRequires: findutils
@@ -76,6 +76,10 @@ rm "%{rpm_state_dir}/%{file}" 2> /dev/null || :
 %license LICENSE
 
 %changelog
+* Tue Jun 08 2021 Jiri Vanek <jvanek@redhat.com> - 4.0-2
+- commented out requires lua-posix, it was always commented out in el8, never in fedora. IDK
+- Resolves: rhbz#1953923
+
 * Tue Jun 08 2021 Jiri Vanek <jvanek@redhat.com> - 4.0-1
 - rebased to 4.0
 - Resolves: rhbz#1953923
