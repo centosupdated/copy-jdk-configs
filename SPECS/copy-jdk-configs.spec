@@ -6,9 +6,9 @@
 Name:    copy-jdk-configs
 
 # hash relevant to version tag
-%global  htag 1d18ce8b5dec47a0468136ab6cdadfb93defe2c4
-Version: 3.7
-Release: 4%{?dist}
+%global  htag 88d3ed89f30d8b0eb4877d860fa8d951f224f156
+Version: 4.0
+Release: 2%{?dist}
 Summary: JDKs configuration files copier
 
 License:  BSD
@@ -17,8 +17,6 @@ Source0:  %{URL}/blob/%{htag}/f/%{file}
 Source1:  %{URL}/blob/%{htag}/f/LICENSE
 Source2:  %{URL}/blob/%{htag}/f/%{fixFile}
 
-Patch0: addNssCfgFips.patch
-
 # we need to duplicate msot of the percents in that script so they survive rpm expansion (even in that sed they have to be duplicated)
 %global pretrans_install %(cat %{SOURCE0} | sed s/%%/%%%%/g | sed s/\\^%%%%/^%%/g) 
 
@@ -26,6 +24,9 @@ BuildArch: noarch
 
 Requires: lua
 #Requires: lua-posix
+# rh1965305 - copy-jdk-configs script uses find and xargs but RPM does not depend on them
+Requires: findutils
+OrderWithRequires: findutils
 
 %description
 Utility script to transfer JDKs configuration files between updates or for
@@ -33,8 +34,6 @@ archiving. With script to fix incorrectly created rpmnew files
 
 %prep
 cp -a %{SOURCE1} .
-cp -a %{SOURCE0} .
-%patch0 -p0
 
 
 %build
@@ -62,7 +61,7 @@ end
 
 %install
 mkdir -p $RPM_BUILD_ROOT/%{_libexecdir}
-cp -a %{file} $RPM_BUILD_ROOT/%{_libexecdir}/%{file}
+cp -a %{SOURCE0} $RPM_BUILD_ROOT/%{_libexecdir}/%{file}
 chmod 644 $RPM_BUILD_ROOT/%{_libexecdir}/%{file}
 cp -a %{SOURCE2} $RPM_BUILD_ROOT/%{_libexecdir}/%{fixFile}
 
@@ -77,6 +76,14 @@ rm "%{rpm_state_dir}/%{file}" 2> /dev/null || :
 %license LICENSE
 
 %changelog
+* Tue Jun 08 2021 Jiri Vanek <jvanek@redhat.com> - 4.0-2
+- commented out requires lua-posix, it was always commented out in el8, never in fedora. IDK
+- Resolves: rhbz#1953923
+
+* Tue Jun 08 2021 Jiri Vanek <jvanek@redhat.com> - 4.0-1
+- rebased to 4.0
+- Resolves: rhbz#1953923
+
 * Thu Jul 09 2020 Jiri Vanek <jvanek@redhat.com> - 3.7-3
 - added link to http://hydra.brq.redhat.com:8080/view/c~j~c/#projectstatus
 - removed source check from test.yaml
