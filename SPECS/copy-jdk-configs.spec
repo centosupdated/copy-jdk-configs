@@ -8,7 +8,7 @@ Name:    copy-jdk-configs
 # hash relevant to version tag
 %global  htag ed45a7dce13fab490529d4d13a064d379c8f66e7
 Version: 3.3
-Release: 10%{?dist}
+Release: 11%{?dist}
 Summary: JDKs configuration files copier
 
 License:  BSD
@@ -73,13 +73,17 @@ rm "%{rpm_state_dir}/%{file}" 2> /dev/null || :
 %license LICENSE
 
 %changelog
+* Wed Oct 05 2018 Jiri Vanek <jvanek@redhat.com> - 3.3-11
+- Fixing deletation ofemtpy dirs via rogue symlink
+- Resolves: rhbz#2100617
+
 * Mon Apr 30 2018 Jiri Vanek <jvanek@redhat.com> - 3.3-10
 - added javaws.policy and blacklist
-- Resolves: rhbz#1573163
+- Resolves: rhbz#1571854
 
 * Wed Apr 25 2018 Jiri Vanek <jvanek@redhat.com> - 3.3-3
 - fixes issue when java.security for openjdk7 was erased
-- Resolves: rhbz#1573163 
+- Resolves: rhbz#1571854
 
 * Fri Nov 03 2017 Jiri Vanek <jvanek@redhat.com> - 3.3-2
 - added another subdirs for policies files
